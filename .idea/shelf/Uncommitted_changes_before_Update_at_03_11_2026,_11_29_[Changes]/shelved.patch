@@ -1,0 +1,17 @@
+Index: src/Labs/lab2.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package Labs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n\n\npublic class lab2 {\n\n    public static int removeElementInplace(int[] arr, int val) {\n        int k = 0;\n        for (int i = 0; i < arr.length; i++) {\n            if (arr[i] != val) {\n                arr[k] = arr[i];\n                k++;\n            }\n        }\n        return k;\n    }\n\n    public static void main(String[] args) {\n        int[] arr = {3, 4, 2, 213, 4, 4};\n        int u = removeElementInplace(arr, 4);\n        System.out.println(u);\n\n\n\n\n\n    }\n\n\n\n\n}\n
+===================================================================
+diff --git a/src/Labs/lab2.java b/src/Labs/lab2.java
+--- a/src/Labs/lab2.java	(revision 7a2732f502fccfa373e4285494a70a8b9895c66d)
++++ b/src/Labs/lab2.java	(date 1791278367516)
+@@ -19,7 +19,7 @@
+     }
+ 
+     public static void main(String[] args) {
+-        int[] arr = {3, 4, 2, 213, 4, 4};
++        int[] arr = {4, 5, 5, 4};
+         int u = removeElementInplace(arr, 4);
+         System.out.println(u);
+ 
