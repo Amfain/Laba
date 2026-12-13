@@ -3,8 +3,9 @@ package Labs.lab6_3;
 import java.util.Locale;
 import java.util.Scanner;
 
-public class Main {
+import java.util.Scanner;
 
+public class Main {
 
     static double f(double x) {
         return x * x - x + Math.sqrt(x);
@@ -16,10 +17,9 @@ public class Main {
 
         double lo = 0.0;
         double hi = 100001.0;
+        double eps = 1e-8;   // точность: ширина отрезка, а не 10^-6!
 
-
-
-        for (int i = 0; i < 100; i++) {
+        while (hi - lo > eps) {
             double mid = (lo + hi) / 2;
             if (f(mid) < a) {
                 lo = mid;
@@ -31,3 +31,4 @@ public class Main {
         System.out.printf("%.6f%n", (lo + hi) / 2);
     }
 }
+
