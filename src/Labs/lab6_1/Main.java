@@ -1,49 +1,38 @@
 package Labs.lab6_1;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextInt();
 
-        if (!scanner.hasNextInt()) return;
-        int n = scanner.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) {
-            arr[i] = scanner.nextInt();
+        int m = sc.nextInt();
+        StringBuilder out = new StringBuilder();
+        for (int q = 0; q < m; q++) {
+            int x = sc.nextInt();
+            out.append(closest(a, x)).append(q + 1 < m ? " " : "\n");
+        }
+        System.out.print(out);
+    }
+
+    static int closest(int[] a, int x) {
+        int left = 0, right = a.length - 1;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            if (a[mid] == x) return a[mid];
+            if (a[mid] < x) left = mid + 1;
+            else right = mid - 1;
         }
 
-        int m = scanner.nextInt();
-        int[] queries = new int[m];
-        for (int i = 0; i < m; i++) {
-            queries[i] = scanner.nextInt();
-        }
 
-        for (int i = 0; i < m; i++) {
-            int query = queries[i];
-            int idx = Arrays.binarySearch(arr, query);
-
-            if (idx >= 0) {
-                System.out.print(arr[idx]);
-            } else {
-                int insertionPoint = -idx - 1;
-
-                int leftVal = (insertionPoint > 0) ? arr[insertionPoint - 1] : Integer.MAX_VALUE;
-                int rightVal = (insertionPoint < n) ? arr[insertionPoint] : Integer.MAX_VALUE;
-
-                if (Math.abs(leftVal - query) <= Math.abs(rightVal - query)) {
-                    System.out.print(leftVal);
-                } else {
-                    System.out.print(rightVal);
-                }
-            }
-
-            if (i < m - 1) {
-                System.out.print(" ");
-            }
-        }
-        System.out.println();
-        scanner.close();
+        if (left >= a.length) return a[right];
+        if (right < 0) return a[left];
+        long dl = (long) x - a[right];
+        long dr = (long) a[left] - x;
+        return dl <= dr ? a[right] : a[left];
     }
 }
+

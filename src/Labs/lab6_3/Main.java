@@ -4,27 +4,30 @@ import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
+
+
+    static double f(double x) {
+        return x * x - x + Math.sqrt(x);
+    }
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        scanner.useLocale(Locale.US);
-        double a = scanner.nextDouble();
+        Scanner in = new Scanner(System.in);
+        double a = in.nextDouble();
 
-        double left = 1.0;
-        double right = a;
-        double eps = 1e-7;
+        double lo = 0.0;
+        double hi = 100001.0;
 
-        while (right - left > eps) {
-            double mid = (left + right) / 2.0;
-            double value = mid * mid - mid + Math.sqrt(mid);
 
-            if (value < a) {
-                left = mid;
+
+        for (int i = 0; i < 100; i++) {
+            double mid = (lo + hi) / 2;
+            if (f(mid) < a) {
+                lo = mid;
             } else {
-                right = mid;
+                hi = mid;
             }
         }
 
-        double answer = (left + right) / 2.0;
-        System.out.printf(Locale.US, "%.9f%n", answer);
+        System.out.printf("%.6f%n", (lo + hi) / 2);
     }
 }
