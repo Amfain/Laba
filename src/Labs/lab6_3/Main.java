@@ -17,7 +17,7 @@ public class Main {
 
         double lo = 0.0;
         double hi = 100001.0;
-        double eps = 1e-8;   // точность: ширина отрезка, а не 10^-6!
+        double eps = 1e-8;
 
         while (hi - lo > eps) {
             double mid = (lo + hi) / 2;
